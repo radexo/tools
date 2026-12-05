@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<title>Десятка 939 Прорыв · Аномалия</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔟%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0b0c;--panel:#141416;--panel2:#1c1c1f;--fg:#f5f5f7;--mut:#8e8e93;--line:#2a2a2e;
+  --acc:#f5f5f7;--accfg:#0b0b0c;--warn:#ff9f0a;--crit:#ff453a;--ok:#30d158;--mark:#5a4a00;
+  --c:var(--acc);--tc:var(--fg);color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f5f5f7;--panel:#fff;--panel2:#ececf0;--fg:#1d1d1f;--mut:#6e6e73;--line:#d8d8de;
+  --acc:#1d1d1f;--accfg:#fff;--warn:#d97706;--crit:#d70015;--ok:#1f9d3f;--mark:#ffe58a;color-scheme:light}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select,summary{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+header.top{padding:18px 0 10px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em;flex:none}
+.top h1{margin:0;font-size:20px;line-height:1.15;letter-spacing:-.02em}
+.top p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.bt{display:none}@media (min-width:520px){.bt{display:inline}}
+.back{margin-left:auto;color:var(--mut);font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 0;display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 -16px;padding-left:16px;padding-right:16px}
+nav.tabs button{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 8px;font-weight:600;color:var(--mut);transition:.15s}
+nav.tabs button[aria-selected=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+section.tab{display:none;padding-top:16px}
+section.tab.on{display:block}
+
+/* таймер */
+.seg2{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:14px}
+.seg2 button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px;color:var(--mut);font-weight:600}
+.seg2 button[aria-pressed=true]{background:var(--panel2);color:var(--fg)}
+.stage{text-align:center}
+#eyebrow{font-size:13px;color:var(--mut);min-height:20px}
+#ttl{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:2px 0 12px;line-height:1.15}
+.who{margin:0 auto 10px;max-width:320px}
+.who input{width:100%;text-align:center;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px;outline:none;font-size:16px}
+.who input:focus{border-color:var(--fg)}
+.ringbox{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:8px auto 14px}
+.ringbox svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox circle{fill:none;stroke-linecap:round}
+.trk{stroke:var(--line);stroke-width:1.6}
+#arc{stroke:var(--c);stroke-width:3;stroke-dasharray:289.03;transition:stroke .3s}
+#ticks line{stroke:var(--mut);stroke-width:.7;stroke-linecap:round}
+.ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#time{font-size:clamp(56px,20vw,88px);font-weight:250;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;color:var(--tc);transition:color .3s}
+#sub{margin-top:8px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;padding:0 24px}
+#dots{display:flex;gap:6px;margin-top:10px;min-height:8px}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+#dots i.d{background:var(--fg)}#dots i.c{background:var(--c)}
+#hint{font-size:18px;font-weight:600;margin:0 0 4px}
+#tips{color:var(--mut);font-size:15px;min-height:46px;max-width:520px;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:11px 18px;font-weight:600;min-height:44px}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);color:var(--accfg);border-color:var(--acc);min-width:140px;font-size:17px}
+.btn.sm{padding:8px 14px;min-height:38px;font-weight:500;font-size:14px;color:var(--mut)}
+.bar{display:flex;gap:3px;margin-top:18px}
+.bar .s{flex-basis:0;min-width:0;height:8px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.bar .s i{position:absolute;inset:0 auto 0 0;width:0;background:var(--fg)}
+.bar .s.cur i{background:var(--c)}
+.labs{display:flex;gap:3px;margin-top:6px}
+.labs span{flex-basis:0;min-width:0;text-align:center;font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.labs span.cur{color:var(--fg);font-weight:600}
+.labs .lf{display:none}
+@media (min-width:640px){.labs .lf{display:inline}.labs .ln{display:none}}
+.tot{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:14px;font-variant-numeric:tabular-nums}
+.free{display:none}
+body.free-mode .free{display:block}
+body.free-mode .row.free{display:flex}
+body.free-mode .razbor{display:none}
+.presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 4px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:22px;line-height:1}
+.stepper input{width:84px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stepper span{color:var(--mut)}
+details.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:18px}
+details.card>summary{padding:14px 16px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:.2s;margin-right:4px}
+details.card[open]>summary::after{transform:rotate(-135deg)}
+.set{padding:2px 16px 16px}
+.set h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:16px 0 6px;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row label,.row span.l{flex:1;min-width:0}
+.row small{display:block;color:var(--mut);font-size:12px}
+.row select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:96px}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:var(--line);margin:0;position:relative;transition:.2s;cursor:pointer}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{left:21px}
+.hintline{color:var(--mut);font-size:12px;margin:8px 0 0}
+
+/* документы */
+.search{position:relative;margin-bottom:8px}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 40px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--mut)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 4px;color:var(--mut);font-size:13px}
+.tools button{border:0;background:transparent;color:var(--mut);text-decoration:underline;padding:6px 4px}
+.grp{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:20px 0 8px;font-weight:600}
+details.doc{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.doc>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px;cursor:pointer;min-height:56px}
+details.doc>summary::-webkit-details-marker{display:none}
+.num{flex:none;width:32px;height:32px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.dt{flex:1;min-width:0}
+.dt b{display:block;font-size:16px;line-height:1.25}
+.dt small{color:var(--mut);font-size:12px}
+details.doc>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:.2s;margin-right:4px}
+details.doc[open]>summary::after{transform:rotate(-135deg)}
+.dbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+.dbody h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 6px}
+.dbody p{margin:6px 0}
+.dbody ul{margin:0;padding-left:20px}
+.dbody li{margin:5px 0}
+details.full{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+details.full>summary{padding:12px 14px;cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary::after{content:"+";color:var(--mut);font-size:20px;line-height:1}
+details.full[open]>summary::after{content:"–"}
+.text{padding:2px 14px 14px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.text h5{font-size:15px;margin:18px 0 4px;font-weight:700}
+.text p{margin:6px 0;white-space:pre-line}
+.text .li{margin:5px 0;padding-left:18px;position:relative;white-space:pre-line}
+.text .li::before{content:"•";position:absolute;left:4px;color:var(--mut)}
+.text .sub{margin:3px 0 3px 18px;color:var(--mut);white-space:pre-line}
+.copy{margin:10px 0 0;font-size:13px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--mut);padding:32px 0}
+footer.f{margin-top:28px;color:var(--mut);font-size:12px;text-align:center;line-height:1.5}
+.noscript{padding:20px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body.fs .ringbox{width:min(80vh,92vw,560px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">10.9</div>
+    <div><h1>Десятка 939 Прорыв</h1><p>Аномалия · мастермайнд-группа</p></div>
+    <a class="back" href="../" title="Все инструменты" aria-label="Все инструменты">←<span class="bt"> Инструменты</span></a>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+
+  <!-- ВКЛАДКИ: чтобы добавить раздел (например «Сайт»), добавьте <section class="tab" data-tab="id" data-title="Название"> -->
+  <section class="tab" data-tab="timer" data-title="⏱ Таймер" role="tabpanel">
+    <div class="seg2" role="group" aria-label="Режим таймера">
+      <button id="mRaz" aria-pressed="true">Разбор на слёте</button>
+      <button id="mFree" aria-pressed="false">Свободный</button>
+    </div>
+    <div class="stage">
+      <div class="razbor who"><input id="name" type="text" placeholder="Кого разбираем (необязательно)" autocomplete="off" aria-label="Кого разбираем"></div>
+      <div id="eyebrow"></div>
+      <div id="ttl"></div>
+      <div class="ringbox">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle id="arc" cx="50" cy="50" r="46"/><g id="ticks"></g></svg>
+        <div class="ctr"><div id="time" role="timer" aria-live="off">00:00</div><div id="sub"></div><div id="dots"></div></div>
+      </div>
+      <div class="free">
+        <div class="presets" id="presets" aria-label="Пресеты"></div>
+        <div class="stepper"><button id="dec" aria-label="Минус минута">−</button><input id="fmin" type="number" inputmode="numeric" min="1" max="600" aria-label="Минут"><span>мин</span><button id="inc" aria-label="Плюс минута">+</button></div>
+      </div>
+      <div id="hint"></div>
+      <div id="tips"></div>
+      <div class="ctl">
+        <button class="btn pri" id="go">Старт</button>
+        <button class="btn razbor" id="skip">Далее ›</button>
+        <button class="btn" id="plus">+1 мин</button>
+        <button class="btn" id="rst">Сброс</button>
+      </div>
+      <div class="ctl razbor">
+        <button class="btn sm" id="brk"></button>
+        <button class="btn sm" id="big"></button>
+      </div>
+      <div class="ctl"><button class="btn sm" id="fs">⛶ Во весь экран</button></div>
+      <div class="razbor">
+        <div class="bar" id="bar"></div><div class="labs" id="labs"></div>
+        <div class="tot"><span>Общее время разбора</span><b id="tt">00:00 / 55:00</b></div>
+      </div>
+    </div>
+
+    <details class="card" id="settings">
+      <summary>Настройки таймера</summary>
+      <div class="set">
+        <h3>Сигналы</h3>
+        <div class="row"><label for="oSnd">Звук<small>Сигнал на смене этапа и последние 3 секунды</small></label><span class="sw"><input type="checkbox" id="oSnd"></span></div>
+        <div class="row"><label for="oVib">Вибрация<small id="vibNote">На телефонах с Android</small></label><span class="sw"><input type="checkbox" id="oVib"></span></div>
+        <div class="row"><label for="oWake">Не гасить экран<small id="wakeNote">Пока таймер запущен</small></label><span class="sw"><input type="checkbox" id="oWake"></span></div>
+        <div class="row free"><label for="oMin">Сигнал каждую минуту<small>В свободном режиме</small></label><span class="sw"><input type="checkbox" id="oMin"></span></div>
+        <div class="row"><span class="l">Проверить сигнал</span><button class="btn sm" id="test">Тест</button></div>
+        <h3>Минуты по этапам разбора</h3><div id="rows"></div>
+        <h3>Старт и перерывы</h3><div id="ex"></div>
+        <div class="hintline" id="sum"></div>
+        <div class="row"><span class="l">Вернуть тайминги по умолчанию</span><button class="btn sm" id="defaults">Сбросить</button></div>
+        <p class="hintline">Настройки хранятся только на этом устройстве (localStorage). Имя участника не сохраняется.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="tab" data-tab="docs" data-title="📄 Документы" role="tabpanel">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Поиск по документам…" autocomplete="off" aria-label="Поиск по тексту документов">
+    </div>
+    <div class="tools"><span id="cnt"></span><span><button id="openAll">Развернуть всё</button><button id="closeAll">Свернуть</button></span></div>
+    <div id="docs"></div>
+  </section>
+
+  <footer class="f">Регламенты и бланки группы. Личные данные участников здесь не публикуются.<br>10.9.3.9 · <a href="../" style="color:inherit">RADEXO Tools</a></footer>
+</div>
+<noscript><div class="noscript">Для работы страницы нужен JavaScript.</div></noscript>
+
+<script>
+/* ===== ДАННЫЕ ДОКУМЕНТОВ =====
+   Чтобы добавить документ: допишите объект в DOCS. group — раздел списка, full — полный текст:
+   строки «## » — заголовок, «■ »/«— »/«• » — пункт, «↳ » — подпункт. */
+const DOCS = [
+ {
+  "id": "06",
+  "n": 6,
+  "title": "Регламент и правила десятки",
+  "icon": "📜",
+  "group": "Основа",
+  "pages": 2,
+  "summary": "Утверждённый стандарт: принципы, ритм, штрафы, роли, исключение.",
+  "points": [
+   "Принципы: 100% конфиденциальность; никаких продаж внутри десятки; твёрдая обратная связь.",
+   "Цель состава: 6 месяцев без срывов ритма и статус «Прорывная десятка».",
+   "Ритм: еженедельный отчёт (пт 17:00 – сб 12:00 МСК), ежемесячный слёт 8–10 часов, декларация на месяц, бадди в первые 30 дней.",
+   "Штрафы: 1 000 / 5 000 / 10 000 ₽ в «Фонд кутежа» (отдельный счёт казначея, перевод в течение 24 часов).",
+   "Роли: капитан (Алексей Гетун), казначей, координатор онлайна, координатор офлайна, замещающий модератор, секретарь (ИИ-протоколирование).",
+   "Исключение: открытое голосование, большинство не менее 2/3 состава; основания – вынос информации, систематическая пассивность, две сорванные декларации подряд без действий."
+  ],
+  "full": "Общие цели состава на 6 месяцев:\n• Краткая цель: пройти 6 месяцев без срывов ритма и получить статус «Прорывная десятка» (открывает наставника из Прорыва и доступ к закрытым мероприятиям).\n• Глобальная цель: кратный рост личностно, профессионально и в чистом доходе каждого участника.\n\n## 1. БАЗОВЫЕ ПРИНЦИПЫ И КУЛЬТУРА\n\n■ 100% Конфиденциальность: любые цифры, показатели, связки, проблемы и внутренняя кухня бизнесов остаются строго внутри группы. Вынос информации за пределы десятки запрещён и ведёт к немедленному исключению.\n\n■ Никаких продаж внутри десятки: мы совет директоров и доверенная фокус-группа друг для друга, а не клиентская база. Прямые продажи своих услуг сокомандникам запрещены. При этом искренние партнерства, бизнес-модели «по любви» и взаимовыгодные коллаборации всячески приветствуются.\n\n■ Твёрдая обратная связь: говорим честно, аргументированно, по фактам, действиям и цифрам. Запрещены пустые формальные отписки и дежурные лайки. Фокус — на развитии и пользе.\n\n■ Ответственность за среду: каждый участник несёт личную ответственность не только за свой трек, но и за энергию, динамику и дисциплину всего состава.\n\n## 2. РИТМ, ОТЧЁТНОСТЬ И БАДДИ\n\n■ Еженедельный отчёт в чат: окно сдачи открывается в пятницу в 17:00 и закрывается в субботу в 12:00 МСК. Сдача после субботы 12:00 приравнивается к опозданию, несдача — к грубому нарушению.\n\n■ 100% Вовлечённость в отчёты: каждый участник обязан внимательно прочитать отчёты всех сокомандников и дать содержательную развивающую обратную связь. Одних смайликов и реакций недостаточно.\n\n■ Ежемесячный слёт: полноценный рабочий день глубоких предпринимательских разборов каждого участника (8–10 часов). Точный формат (онлайн или очный выезд) согласуется на старте квартала.\n\n■ Бадди-пары (первые 30 дней): провести минимум 2 встречи с закреплённым партнёром (лично с бизнес-экскурсией либо онлайн с демонстрацией систем и экрана). Главное правило — живое знакомство и человеческое сближение, без давления цифрами и формализма.\n\n## 3. ПОДГОТОВКА И РЕГЛАМЕНТ РАЗБОРОВ НА СЛЁТЕ\n\n■ Видеовизитка / видео-отчёт (до 6 минут): записывается заранее и публикуется в чат накануне слёта (контекст, точка А, продукт, ключевой затык). Без готового видео и внятного запроса разбор не начинается.\n\n■ Работа с ИИ до слёта: накануне встречи участник прогоняет фактуру через нейросеть по формуле Р-К-З-Ф-О, отсекает очевидные советы и на слёте показывает готовые ветки решений на экране (до 5 минут).\n\n■ Декларация на месяц: по итогам разбора фиксируется ровно 1 ключевой измеримый пункт и назначается индивидуальная цена слова в деньгах. Зафиксированный пункт изменению не подлежит.\n\n■ Публикация декларации: подписанный бланк выкладывается в чат в течение 3 дней после слёта. Декларация признается закрытой только при подтверждении всеми участниками десятки.\n\n## 4. ДИСЦИПЛИНА, ПРЕДУПРЕЖДЕНИЯ И «ФОНД КУТЕЖА»\n\nВсе штрафы переводятся на отдельный счёт казначея в течение 24 часов и формируют общий бюджет десятки («Фонд кутежа») для финансирования совместных очных слётов, площадок и выездов:\n\n■ 1 000 ₽ — опоздание на созвон/встречу (до 15 мин) или сдача отчёта после субботы 12:00 МСК. Фиксация: автоматически по таймингу чата / Zoom.\n\n■ 5 000 ₽ — несданный еженедельный отчёт / неявка на встречу / невыполненная месячная декларация / задержка бланка декларации свыше 3 дней. Фиксация: капитаном и казначеем.\n\n■ 10 000 ₽ — прогул ежемесячного слёта или ключевой встречи без своевременного предупреждения. Фиксация: по факту отсутствия на слёте.\n\nРегламент предупреждений и форс-мажоров: если о накладке известно заранее — сообщать в чат сразу в момент появления информации, а не в день созвона. В случае внезапного форс-мажора — оперативно предупреждать команду. Неоднозначные и спорные ситуации разрешаются коллективным голосованием.\n\n## 5. СИСТЕМНЫЕ НАРУШЕНИЯ И ИСКЛЮЧЕНИЕ ИЗ ДЕСЯТКИ\n\n■ Две сорванные декларации подряд: обязательный отдельный разбор участия. Мы различаем «гипотеза не сработала, но все запланированные действия честно сделаны» (это опыт) и «участник не делал действий» (это саботаж). При отсутствии действий ставится вопрос о выбывании.\n\n■ Систематическая пассивность: регулярный пропуск отчётов, встреч, невыплата штрафов в фонд или позиция «прихожу только забрать пользу на свой разбор, не включаясь в остальных» — прямое основание для голосования об исключении.\n\n■ Порядок исключения: решение выносится на открытое голосование десятки и принимается большинством голосов (не менее 2/3 состава).\n\n## 6. РАСПРЕДЕЛЕНИЕ РОЛЕЙ В ДЕСЯТКЕ 939\n\n■ Капитан (Алексей Гетун) — модерация, динамика, соблюдение регламента и ритма группы.\n\n■ Казначей — отдельный счёт, приём и учёт штрафов, прозрачный бюджет фонда.\n\n■ Координатор онлайна — ссылки Zoom, технический контроль, тайминг созвонов и напоминания.\n\n■ Координатор офлайна — бронь площадок, очная логистика, организация слётов и выездов.\n\n■ Замещающий модератор — ведение встреч и страховка модерации при форс-мажоре у капитана.\n\n■ Секретарь — ИИ-протоколирование: фиксация ключевых решений, итогов голосований и договорённостей.\n\n## ФОРМА ПОДТВЕРЖДЕНИЯ РЕГЛАМЕНТА:\n\n«С правилами, регламентом и штрафами десятки 939 \"Прорыв\" ознакомлен(а). Принимаю в полном объеме, обязуюсь держать ритм, вовлеченность и командные договоренности. [Имя Фамилия]»"
+ },
+ {
+  "id": "01",
+  "n": 1,
+  "title": "Декларация — бланк личных обязательств",
+  "icon": "📝",
+  "group": "Основа",
+  "pages": 1,
+  "summary": "Пустой бланк, который участник заполняет по итогам разбора на слёте и выкладывает в чат подписанным в течение 3 дней.",
+  "points": [
+   "Поля бланка: фамилия, имя; «Обязуюсь сделать к следующей встрече десятки»; «Я делаю это для того, чтобы»; критерий выполнения; цена слова при невыполнении; награда себе в случае успеха; дата; личная подпись.",
+   "По итогам разбора фиксируется ровно 1 ключевой измеримый пункт. Зафиксированный пункт изменению не подлежит.",
+   "Цена слова – в деньгах (по регламенту); декларация закрыта, когда её признали все участники."
+  ],
+  "full": "Я, ______________________ (фамилия, имя участника)\n\n## ОБЯЗУЮСЬ СДЕЛАТЬ К СЛЕДУЮЩЕЙ ВСТРЕЧЕ ДЕСЯТКИ:\n______________________\n\n## Я ДЕЛАЮ ЭТО ДЛЯ ТОГО, ЧТОБЫ:\n______________________\n\n## КРИТЕРИЕМ ВЫПОЛНЕНИЯ ОБЯЗАТЕЛЬСТВ БУДЕТ:\n______________________\n\n## ЦЕНА СЛОВА ПРИ НЕВЫПОЛНЕНИИ:\n______________________\n\n## НАГРАДА СЕБЕ В СЛУЧАЕ УСПЕХА:\n______________________\n\nДАТА: ____________ (число, месяц, год)\nЛИЧНАЯ ПОДПИСЬ: ____________ (подпись участника)"
+ },
+ {
+  "id": "02",
+  "n": 2,
+  "title": "Сценарий видеовизитки",
+  "icon": "🎬",
+  "group": "Подготовка к слёту",
+  "pages": 4,
+  "summary": "Сценарий видео до 6 минут к первому разбору: знакомство с человеком и бизнесом, а не финансовый отчёт.",
+  "points": [
+   "До 6 минут, записывается заранее, публикуется в чат накануне слёта (контекст, точка А, продукт, ключевой затык).",
+   "Цель: после просмотра десятка понимает, кто вы, чем занимаетесь, какой продукт, для кого, как рождается, как продаётся и какая роль собственника.",
+   "В видео не озвучиваем: оборот и выручку, прибыль, личный доход, средний чек, долги и кредиты, финансовые обязательства, конфиденциальные данные клиентов, сотрудников и партнёров. Чувствительные цифры готовятся отдельно как фактура к конкретному запросу.",
+   "Тайминг: 0:00–0:45 кто я; 0:45–1:30 чем занимается бизнес; 1:30–2:30 какой продукт; 2:30–3:30 где и как рождается; 3:30–4:15 кто клиент; 4:15–5:00 как продаём; 5:00–5:40 как устроен бизнес и моя роль; 5:40–6:00 этап бизнеса.",
+   "Финальная фраза: «Сейчас мой бизнес находится на этапе ______. Это коротко обо мне и о том, как он устроен».",
+   "Желательно показать рабочее пространство, продукт, процесс, сайт или CRM без закрытых данных, путь и результат клиента, команду (с согласия людей). Видео не должно становиться рекламой или финансовым отчётом."
+  ],
+  "full": "## Формат\n\nВидео — до 6 минут. Для первого разбора это не финансовый отчёт, а знакомство с человеком и его бизнесом.\n\nПосле просмотра десятка должна понимать: кто вы, чем занимаетесь, какой продукт создаёте, для кого, как он рождается, как продаётся и какую роль лично вы играете в бизнесе.\n\nВажно: оборот, прибыль, личный доход, средний чек, долги и другие чувствительные финансовые показатели в видео не озвучиваем. Они готовятся отдельно как фактура к конкретному запросу.\n\n## 0:00–0:45 · 1. Кто я\nРасскажите:\n— имя, город/страна;\n\n— кто вы по жизни помимо бизнеса;\n— основной профессиональный опыт;\n— как пришли к своему сегодняшнему бизнесу.\n\nВажно: не пересказывать всю биографию, а дать десятке почувствовать человека за бизнесом.\n\n## 0:45–1:30 · 2. Чем занимается мой бизнес\nПростыми словами объясните:\n— что делает ваш бизнес;\n— какую задачу клиента он решает;\n\n— в какой сфере и на каком рынке вы работаете.\n\nУдобная формула: «Мы помогаем [кому] получить/решить [что] с помощью [продукта или услуги]».\n\nЧеловек из другой отрасли должен понять, зачем существует ваш бизнес.\n\n## 1:30–2:30 · 3. Какой продукт я продаю\nРасскажите:\n— что конкретно покупает клиент;\n— какой продукт основной;\n— какие дополнительные продукты действительно важны;\n\n— какой конечный результат получает клиент.\n\nНе ограничивайтесь названием профессии или услуги. Покажите именно ценность и результат.\n\n## 2:30–3:30 · 4. Где и как рождается продукт\nПокажите путь создания продукта:\n\n— с чего начинается работа;\n— какие основные этапы проходит;\n\n— кто участвует;\n— что получает клиент на выходе;\n— какую часть процесса делаете лично вы.\n\nЕсли возможно, покажите бизнес изнутри: офис, производство, оборудование, продукт, упаковку, сайт, CRM, рабочий процесс, клиентский путь или результат услуги.\n\nЕсли бизнес онлайн — покажите рабочую систему или интерфейс без конфиденциальных данных.\n\n## 3:30–4:15 · 5. Кто мой клиент\nРасскажите:\n— кто ваша целевая аудитория;\n— B2B или B2C;\n\n— кто принимает решение о покупке;\n— в какой ситуации клиент обычно приходит;\n— какую проблему или потребность закрывает ваш продукт.\n\nИзбегайте формулировок вроде «наш клиент — все предприниматели». Нужен понятный портрет реального покупателя.\n\n## 4:15–5:00 · 6. Как мы продаём\nКоротко покажите путь клиента:\n— откуда он о вас узнаёт;\n\n— что происходит после первого контакта;\n— как принимается решение;\n— кто ведёт продажу;\n— как клиент становится покупателем.\n\nМожно назвать основные каналы: рекомендации, партнёры, соцсети, YouTube, реклама, холодные продажи, мероприятия, личный бренд, повторные обращения.\n\n## 5:00–5:40 · 7. Как устроен бизнес и какая в нём моя роль\nКоротко объясните:\n— какие основные функции есть в бизнесе;\n\n— есть ли команда и за какие блоки она отвечает;\n— что лично сейчас остаётся на вас.\n\nГлавный вопрос этого блока: где собственник находится внутри своей системы?\n\n## 5:40–6:00 · 8. На каком этапе бизнес сейчас\nБез финансовых цифр обозначьте стадию:\n\n— запуск;\n— проверка модели;\n\n— стабилизация;\n— рост;\n— перестройка;\n\n— формирование команды;\n— выход собственника из операционки;\n— масштабирование;\n\n— запуск нового направления.\n\nФинальная фраза: «Сейчас мой бизнес находится на этапе ______. Это коротко обо мне и о том, как он устроен».\n\n## Что желательно показать в кадре\n\nрабочее пространство;\n\nпродукт, упаковку или оборудование;\n\nпроизводство или этап оказания услуги;\n\nсайт, CRM или рабочий интерфейс без закрытых данных;\n\nпуть клиента;\n\nрезультат, который получает клиент;\n\nкоманду — только с согласия людей.\n\n## Что в видеовизитке НЕ озвучиваем\n\n— оборот и выручку;\n— прибыль;\n— личный доход;\n\n— средний чек;\n— долги и кредиты;\n— финансовые обязательства;\n\n— конфиденциальные данные клиентов, сотрудников и партнёров.\n\nПроверка перед отправкой После моего видео понятно:\n\nкто я;\n\nчем занимается мой бизнес;\n\nкакой продукт я продаю;\n\nкто моя целевая аудитория;\n\nгде и как создаётся продукт;\n\nкак клиент нас находит и покупает;\n\nкак устроен бизнес;\n\nза что лично отвечаю я;\n\nна каком этапе бизнес находится сейчас.\n\nИтог: видео укладывается в 6 минут и не превращено ни в рекламу, ни в финансовый отчёт."
+ },
+ {
+  "id": "04",
+  "n": 4,
+  "title": "Фактура к разбору",
+  "icon": "📊",
+  "group": "Подготовка к слёту",
+  "pages": 4,
+  "summary": "Рабочий документ с проверенными фактами и цифрами к конкретному запросу на слёте.",
+  "points": [
+   "Отдельный документ к конкретному запросу. Не дублирует видеовизитку и не превращается в общий аудит бизнеса.",
+   "Собираем только проверенные факты и цифры, нужные для этого запроса.",
+   "Блоки: 1) базовый контекст; 2) запрос одним предложением; 3) точка А (факты и цифры без оценок «мало/плохо», с источником: CRM, выписка, управленка); 4) точка Б (измеримый результат, срок, признак достижения); 5) что уже предпринимал(а) и с каким результатом; 6) ограничения и ресурсы (время, бюджет, команда, рынок, обязательства); 7) цифры под тип запроса – продажи, деньги/прибыль, команда, продукт, процессы.",
+   "Принцип: на разбор приносим проверяемую фактуру, а не «ощущение, что что-то не так». Сначала факты, потом варианты и прорывные решения."
+  ],
+  "full": "## Назначение и главное правило\n\nФактура — это отдельный рабочий документ к конкретному запросу на слёте. Она не дублирует видеовизитку и не должна превращаться в общий аудит всего бизнеса.\n\nГлавное правило: собираем только те проверенные факты и цифры, которые действительно необходимы десятке для понимания именно этого запроса.\n\n## 1. Базовый контекст\n\nУчастник:\nБизнес / направление:\n\nОсновной продукт:\nЦелевая аудитория:\n\nМоя роль в бизнесе:\nПериод, к которому относятся данные:\n\n## 2. Мой запрос к десятке\n\nСформулируйте запрос предельно чётко одним предложением:\n\n## 3. Точка А — что происходит сейчас\n\nТолько факты и цифры, без оценочных суждений «мало», «плохо», «не получается». Что происходит сейчас фактически:\n\nКлючевые фактические цифры:\n\nЧто подтверждает эти цифры / источник данных (CRM, выписка, управленка):\n\n## 4. Точка Б — какой результат хочу получить\n\nКонкретный измеримый результат:\n\nСрок достижения:\nПо какому признаку пойму, что результат достигнут:\n\n## 5. Что уже предпринимал(а)\n\n1) Действие:\n↳ Результат:\n2) Действие:\n↳ Результат:\n3) Действие:\n↳ Результат:\n\n## 6. Ограничения и ресурсы\n\nВремя:\nБюджет / доступный ресурс:\n\nКоманда:\nГеография / рынок:\n\nОбязательства, которые нельзя убрать:\nДругие ограничения:\n\n## 7. Цифры, которые нужны именно для моего запроса\n\nЗаполняйте только тот блок, который напрямую относится к вашему запросу:\n\nА. Если запрос про ПРОДАЖИ Количество входящих лидов за месяц:\nКоличество квалифицированных лидов:\nКоличество предложений / консультаций:\nКоличество фактических продаж:\nКонверсия по ключевым этапам:\nСредний чек / Длина цикла сделки:\nПовторные продажи / Доля повторных клиентов:\nОсновные каналы привлечения / Кто продаёт:\n\nБ. Если запрос про ДЕНЬГИ / ПРИБЫЛЬ Выручка за последние 3–6 месяцев:\nВаловая прибыль / Маржинальность:\nПостоянные расходы / ФОТ:\nЧистая прибыль / Личный доход собственника:\nДебиторская / Кредиторская задолженность:\nКассовые разрывы / Финансовые обязательства:\nЧто из расходов меняется вместе с объёмом:\n\nВ. Если запрос про КОМАНДУ Количество людей в штате / Ключевые роли:\nОбщий ФОТ команды:\nКакие функции остаются на собственнике:\nСколько времени собственник тратит на операционку:\nОткрытые вакансии / Незакрытые функции:\nТекучесть / Основные кадровые проблемы:\nЧто уже пытались делегировать и какой результат:\n\nГ. Если запрос про ПРОДУКТ Основной продукт / Продуктовая линейка:\nЦена / Себестоимость / Затраты на оказание:\nСколько клиентов покупают продукт / Частота покупок:\nМаксимальная текущая мощность (пропускная способность):\nЧто клиенты чаще всего берут / Что не покупают:\nКакие продуктовые гипотезы уже тестировали:\n\nД. Если запрос про ПРОЦЕССЫ / ОПЕРАЦИОНКУ Какой именно процесс разбираем:\nКто в нём участвует / Сколько времени занимает:\nОбъём операций за период:\nГде чаще всего возникают задержки и сбои:\nЧто требует личного участия собственника:\nИнструменты и программные системы:\n\n## 8. Мои гипотезы\n\nСформулируйте не более трёх возможных вариантов решения:\n1)\n\n2)\n\n3)\n\n## 9. Что мне пока неизвестно\n\nКакие данные я не смог(ла) получить или проверить до слёта:\n\n## 10. Что десятке НЕ нужно изучать\n\nИнформация, которая не относится к запросу (чтобы не уводить разбор в сторону):\n\n## Чек-лист готовности фактуры\n\nЗапрос сформулирован одним понятным предложением.\n\nУ точки А есть конкретные цифры и факты.\n\nТочка Б измерима и имеет ясный срок.\n\nЦифры относятся к конкретному проверенному периоду.\n\nЯ могу объяснить источник ключевых цифр.\n\nУказано, что уже делали и какой результат получили.\n\nПеречислены реальные ограничения и имеющиеся ресурсы.\n\nФакты чётко отделены от моих гипотез и домыслов.\n\nУбрана вся лишняя информация, не связанная с текущим запросом.\n\nКлючевой принцип разбора на слёте:\nНа разбор приносим не «ощущение, что что-то идёт не так», а проверяемую фактуру. Десятка сначала внимательно уточняет факты и только потом переходит к обсуждению вариантов и поиску прорывных решений."
+ },
+ {
+  "id": "05",
+  "n": 5,
+  "title": "Гайд: подготовка к разбору с ИИ",
+  "icon": "🤖",
+  "group": "Подготовка к слёту",
+  "pages": 2,
+  "summary": "Как подготовить запрос к разбору с нейросетью по формуле Р-К-З-Ф-О.",
+  "points": [
+   "Накануне слёта участник прогоняет фактуру через нейросеть, отсекает очевидные советы и показывает на экране готовые ветки решений (до 5 минут).",
+   "ИИ не принимает решение и не заменяет живой опыт десятки: он чистит эмоции, отделяет факты от домыслов, собирает «Паспорт бизнеса и запроса».",
+   "Подходит любая современная модель (в гайде названы ChatGPT, Claude, Gemini, Grok, DeepSeek); удобно отвечать голосом.",
+   "Формула промпта Р-К-З-Ф-О: Р – роль; К – контекст (фактура, ниша, цифры, точка А); З – задача; Ф – формат ответа; О – ограничения.",
+   "Три шага с готовыми промптами (тексты – в полном тексте ниже): 1) интервью и «Паспорт бизнеса и запроса»; 2) разделение фактов и гипотез, 3 варианта сильного запроса в 1–2 предложения; 3) 4–5 нестандартных веток решения (первый шаг и главный риск) и отдельный список очевидных советов, которые вычёркиваем.",
+   "На разбор приносим: финальный запрос (1–2 предложения, точка А и Б); паспорт с подтверждёнными цифрами; список исключённых банальностей; 3–4 свежие гипотезы для обсуждения.",
+   "Цифровая гигиена: не загружать паспортные данные, пароли, клиентские базы и выписки со счетами; стороны называть нейтрально («Клиент А»)."
+  ],
+  "full": "## Зачем штурмить с ИИ до встречи\n\nНейросеть не принимает решение за предпринимателя и не заменяет живой опыт участников десятки. Её задача до разбора — стать вашим беспристрастным бизнес-аналитиком: вычистить эмоции, отделить реальные факты от домыслов, собрать «паспорт бизнеса» и отсечь банальные идеи, чтобы не тратить на них ценное время группы.\n\nПодходит любая современная модель: ChatGPT, Claude, Gemini, Grok или DeepSeek. Отвечать на вопросы удобнее всего голосом через микрофон в приложении смартфона.\n\n## Формула сильного промпта: Р-К-З-Ф-О\n\n■ Р — Роль: кем быть ИИ во время диалога. Пример: «Ты въедливый бизнес-аналитик и трекер предпринимателей».\n\n■ К — Контекст: фактура бизнеса, ниша, цифры, точка А. Пример: «B2B-услуги, чек 200 тыс. руб., выручка 1,8 млн, конверсия упала на 25%».\n\n■ З — Задача: что конкретно нужно сделать. Пример: «Найди 5 узких мест в воронке и сформулируй точный запрос на разбор».\n\n■ Ф — Формат: в каком виде выдать результат. Пример: «Тезисно, списком, с разделением на факты и гипотезы».\n\n■ О — Ограничения: чего делать категорически нельзя. Пример: «Без воды и советов из учебников; сначала задай мне 7 вопросов».\n\n## 3 шага подготовки: готовые промпты\n\nШаг 1. Сбор фактуры и паспорта бизнеса\nПромпт №1 (Интервью)\n\nТы бизнес-аналитик десятки предпринимателей. Твоя задача — взять у меня короткое интервью и собрать «Паспорт бизнеса и запроса» для живого мастермайнда. Не давай советов. Задавай вопросы строго блоками по 2–3 штуки и жди моих ответов (я буду надиктовывать голосом). Блоки вопросов: 1) Продукт, ниша и целевая аудитория (кто платит деньги). 2) Ключевые цифры за последние 3 месяца: выручка, чистая прибыль, средний чек, количество сделок/ клиентов. 3) В чём именно затык прямо сейчас: точка А (что есть фактически), желаемая точка Б (срок и цифра), что уже пробовал делать и что получилось. 4) Команда и что замкнуто лично на мне. Если я не знаю цифру — так и пиши «нет данных». В конце упакуй всё в сжатый структурированный документ «Паспорт запроса».\n\n💡  Надиктовывайте ответы быстро и честно. Если цифра примерная — говорите «примерно», если нет данных — пропускайте.\n\nШаг 2. Фильтрация иллюзий и формулирование запроса\nПромпт №2 (Кристаллизация)\n\nНа основе собранного паспорта выполни аудит: 1) Раздели мои утверждения на твердые ФАКТЫ и мои субъективные ГИПОТЕЗЫ/ОЦЕНКИ. 2) Укажи, где я путаю симптом и истинную причину проблемы. 3) Сформулируй 3 варианта сильного запроса к предпринимательской десятке (каждый строго в 1–2 предложения). Требования к запросу: он должен решать конкретное ограничение, быть понятен предпринимателю из любой другой ниши и не содержать в себе заранее зашитого ответа.\n\n💡\nВыберите один самый резонирующий вариант запроса.\n\nШаг 3. Штурм веток и отсечение банальностей\nПромпт №3 (Ветки решений)\n\nМой утверждённый запрос: [вставьте выбранный запрос]. 1) Предложи 4–5 нестандартных альтернативных веток решения с указанием первого шага и главного риска по каждой. 2) Отдельным списком выпиши все ОЧЕВИДНЫЕ и стандартные советы (нанять РОПа, запустить таргет, поднять цены и т. д.), чтобы мы ВЫЧЕРКНУЛИ их и не тратили на них время на живом разборе.\n\n## Что участник приносит на живой разбор\n\n■ Финальный запрос — сформулирован в 1–2 предложениях (с понятной точкой А и точкой Б).\n\n■ Паспорт бизнеса — ключевые подтвержденные цифры и факты (без «воды» и домыслов).\n\n■ Список исключений — банальные решения от ИИ, которые уже отметены или не подходят.\n\n■ 3–4 свежие гипотезы для обсуждения с участниками десятки.\n\nЦифровая гигиена и безопасность: не загружайте в нейросеть полные паспортные данные, пароли, конфиденциальные базы клиентов и выписки с номерами расчетных счетов. Называйте стороны нейтрально:\n«Клиент А», «Партнер 1», «Сотрудник Х». Юридические, налоговые и финансовые расчеты ИИ всегда перепроверяйте."
+ },
+ {
+  "id": "07",
+  "n": 7,
+  "title": "Чек-лист еженедельного отчёта",
+  "icon": "🗓️",
+  "group": "Ритм группы",
+  "pages": 3,
+  "summary": "Формат, окно сдачи и шаблон отчёта для Telegram.",
+  "points": [
+   "Окно сдачи: пятница 17:00 – суббота 12:00 МСК. Позже – опоздание (1 000 ₽), несдача – 5 000 ₽.",
+   "Принцип: коротко, по фактам, полезно остальным. Не «много работал(а)», а что сделано, какой результат, что не получилось, что дальше.",
+   "9 блоков: главный результат; движение по декларации (с статусом); ключевые факты и цифры; что получилось; что не получилось и вывод; главное ограничение (одно); что понял(а); фокус следующей недели (до 3 действий + результат); запрос к десятке.",
+   "Читающие обязаны давать содержательную обратную связь, а не только реакции.",
+   "Шаблон для Telegram — в полном тексте документа."
+  ],
+  "full": "Окно сдачи отчёта: пятница 17:00 — суббота 12:00 МСК | Дедлайн: суббота 12:00 МСК\n\n## Главный принцип десятки\n\nОтчёт должен быть коротким, фактическим и полезным для остальных участников. Не «много работал(а)», а что именно сделал(а), какой результат получил(а), что не получилось и что будет сделано дальше.\n\nАтмосфера доверия и пользы в десятке 939: отчёт — это инструмент честного диалога с собой и синхронизации с группой, а не бюрократическая «сдача норматива». Мы пишем правду без прикрас и страха оценки. Здесь важно видеть прогресс, вовремя подсветить сложность и запросить руку помощи.\n\n## 1. Главный результат недели\n\nЧто реально сделал(а) за неделю?\n\nКакой конкретный результат получил(а)? Примеры формулировок действия: запустил(а), продал(а), нанял(а), договорился(ась), внедрил(а), посчитал(а), отказался(ась), протестировал(а).\n\nМой ответ:\n\n## 2. Движение по декларации\n\nЧто из текущей декларации выполнено?\n\nЧто не выполнено?\n\nЕсли не выполнено — почему?\n\nСтатус декларации на сегодня:\n\n■ иду по плану\n■ отстаю\n■ меняю способ достижения\n■ упёрся(лась) в ограничение\n\nВажно: если гипотеза не сработала, но действия были честно выполнены, это не равно отсутствию движения — это полученный опыт и обратная связь от рынка.\n\n## 3. Ключевые факты и цифры недели\n\nУказываем только те показатели, которые действительно связаны с текущей целью: продажи, клиенты, заявки, выручка, прибыль, средний чек, найм, встречи, произведённый продукт, высвобождённое время из операционки и т. п.\n\nМои ключевые цифры:\n\n## 4. Что получилось хорошо\n\nГлавное достижение / победа недели.\n\nЧто сработало лучше, чем ожидал(а)?\n\nЧто стоит продолжать и масштабировать?\n\n## 5. Что не получилось\n\nГде ожидал(а) другой результат?\n\nЧто сорвалось или не было сделано?\n\nКакой вывод сделал(а)?\n\n## 6. Главное ограничение сейчас\n\nНазовите одно главное ограничение: что сегодня больше всего мешает двигаться к заявленной цели?\n\n## 7. Что понял(а) за неделю\n\nНовый вывод о себе.\n\nНовый вывод о бизнесе.\n\nЧто увидел(а), чего раньше не замечал(а)?\n\n## 8. Фокус следующей недели\n\nНе список из двадцати задач, а максимум три приоритетных действия:\n\n1) ______\n2) ______\n3) ______\n\nКакой конкретный результат должен быть к следующему отчёту?\n\n## 9. Запрос к десятке\n\nЕсли помощь нужна — сформулируйте один конкретный запрос. Если не нужна — напишите «помощи не требуется».\n\nМне нужна помощь / взгляд / контакт / опыт в вопросе:\n\n## Чек-лист перед отправкой\n\nЯ написал(а) факты, а не общие ощущения.\n\nПоказал(а), что реально происходит с моей декларацией.\n\nЕсли что-то не сделал(а), честно указал(а) причину.\n\nДобавил(а) важные цифры, если они относятся к моей цели.\n\nЗафиксировал(а) главный вывод недели.\n\nВыбрал(а) не более трёх приоритетных действий на следующую неделю.\n\nУказал(а) конкретный ожидаемый результат к следующему отчёту.\n\nЕсли мне нужна помощь, сформулировал(а) понятный запрос к бадди и десятке.\n\n## Правило для тех, кто читает отчёты\n\nОбязательно прочитать отчёты всех участников десятки: одних реакций и «огоньков» недостаточно. Если вы видите противоречие, риск, движение в сторону от заявленной цели или обладаете релевантным контактом/опытом — задайте вопрос или дайте качественную развивающую обратную связь. Сила десятки — в неравнодушии каждого.\n\n## Шаблон для Telegram\n\nЕЖЕНЕДЕЛЬНЫЙ ОТЧЁТ | ФИО | дата\n1. Главный результат недели: ______\n2. Движение по декларации: Сделал(а): ______ Не сделал(а): ______ Статус: иду по плану / отстаю / меняю способ / есть ограничение.\n3. Ключевые цифры: ______\n4. Что получилось хорошо: ______\n5. Что не получилось + вывод: ______\n6. Главное ограничение сейчас: ______\n7. Что понял(а) за неделю: ______\n8. Фокус следующей недели: 1) ______ 2) ______ 3) ______ Результат к следующему отчёту: ______\n9. Запрос к десятке: ______ / помощи не требуется."
+ },
+ {
+  "id": "03",
+  "n": 3,
+  "title": "Чек-лист встречи с бадди",
+  "icon": "🤝",
+  "group": "Ритм группы",
+  "pages": 5,
+  "summary": "Как провести встречу с закреплённым партнёром и как коротко отчитаться в чат.",
+  "points": [
+   "Бадди – два участника, закреплённые друг за другом. На встрече знакомятся только эти двое: оба рассказывают о себе и показывают бизнес.",
+   "Первые 30 дней: минимум 2 встречи – лично с бизнес-экскурсией либо онлайн с показом экрана.",
+   "Главное: познакомиться, а не душить вопросами и цифрами. Цель – не полноценный разбор и не готовое решение.",
+   "Формат: если рядом – лучше лично; если далеко – онлайн с экраном (сайт, CRM, продукт, процессы). Можно одну общую встречу или две отдельные. Ориентир: 60–90 минут на участника.",
+   "До встречи: договориться о дате и формате; посмотреть видеовизитку бадди; ознакомиться с сайтом/продуктом; подготовить 3–5 вопросов.",
+   "На встрече: человек; как устроен бизнес; экскурсия; путь продукта; команда и роль собственника; продажи; что сильного увидел и чем можешь помочь.",
+   "Личные темы – только в той глубине, в какой человек сам готов делиться. В общий чат выносится только то, что оба считают допустимым.",
+   "Итог для чата (шаблон): встреча состоялась; кто бадди; формат; что нового узнал; что увидел сильного; какая мысль зацепила; что забираю себе; чем могу быть полезен."
+  ],
+  "full": "## Главное правило\n\nБадди — это два участника десятки, закреплённые друг за другом. На встрече знакомятся только эти два человека: оба рассказывают о себе, оба показывают свой бизнес и оба получают возможность лучше понять контекст друг друга.\n\nВажнейшее уточнение: главное — провести встречу хоть как-то и познакомиться друг с другом, а не душить друг друга вопросами и цифрами. Важно человеческое сближение участников, а не формальный отчёт о встрече.\n\n## Цель встречи\n\nНе провести полноценный разбор и не дать готовое решение, а глубже познакомиться друг с другом как с людьми и предпринимателями, увидеть бизнес изнутри и понять контекст, в котором каждый принимает решения.\n\n## Формат\n\nВстречаются только два бадди друг с другом.\n\nЕсли находятся рядом — желательно встретиться лично и провести бизнес-экскурсию.\n\nЕсли живут далеко — провести онлайн-встречу с демонстрацией экрана, сайта, CRM, продукта, процессов и других рабочих материалов.\n\nВстреча взаимная: это не «один показывает бизнес, второй консультирует». Оба знакомятся и оба показывают свой бизнес.\n\nМожно провести одну общую встречу или две отдельные встречи — сначала про бизнес одного, затем про бизнес второго.\n\nРекомендуемая длительность: 60–90 минут на одного участника, если оба бизнеса разбираются подробно.\n\n## 1. До встречи\n\nДоговориться о дате, времени и формате: лично / онлайн.\n\nПосмотреть видеовизитку бадди до встречи.\n\nКоротко ознакомиться с сайтом, соцсетями или продуктом, если они есть.\n\nПодготовить 3–5 вопросов о том, что осталось непонятным после видеовизитки.\n\nЕсли встреча очная — заранее договориться, что именно можно показать во время бизнес-экскурсии.\n\n## 2. Познакомиться с человеком\n\nГде родился и где живёт сейчас.\n\nЧем занимался до нынешнего бизнеса.\n\nКак пришёл в предпринимательство и к своему текущему направлению.\n\nКакие жизненные и профессиональные этапы считает для себя ключевыми.\n\nЧто для него важно сейчас помимо бизнеса.\n\nЧто даёт энергию, а что забирает ресурс.\n\nПочему пришёл в десятку и чего ждёт от участия.\n\nЛичные темы обсуждаются только в той глубине, в которой сам человек готов ими делиться.\n\n## 3. Понять, как устроен бизнес\n\nЧем занимается компания простыми словами.\n\nКакой основной продукт или услуга.\n\nКакой результат получает клиент.\n\nКто основная целевая аудитория.\n\nС какой задачей или потребностью клиент приходит.\n\nПочему клиент выбирает этот продукт.\n\nНа каком этапе бизнес находится сейчас: запуск, рост, перестройка, масштабирование и т. д.\n\n## 4. Провести бизнес-экскурсию\nЕсли встреча очная, по возможности показать:\nофис / производство / склад / студию / торговую точку;\n\nрабочее пространство и оборудование;\n\nтовар, упаковку или результат работы;\n\nкоманду — только с согласия людей;\n\nкак выглядит реальный рабочий процесс.\n\nЕсли встреча онлайн, можно показать:\nсайт или личный кабинет;\n\nCRM и воронку продаж;\n\nрабочие программы и процессы;\n\nпродукт или результат для клиента;\n\nсхемы, документы и отчёты без конфиденциальных данных.\n\n## 5. Проследить путь продукта\n\nЦепочка: клиент\n→ запрос → продажа / создание продукта → результат → повторное обращение или\nдальнейшее сопровождение.\n\nОткуда приходит клиент.\n\nЧто происходит после первого обращения.\n\nКто принимает заявку и кто продаёт.\n\nКто непосредственно создаёт продукт или оказывает услугу.\n\nИз каких этапов состоит работа.\n\nКто контролирует качество.\n\nЧто получает клиент в конце.\n\nЧто происходит после выполнения заказа.\n\n## 6. Понять команду и роль собственника\n\nКакие основные роли и функции есть в компании.\n\nКто за что отвечает.\n\nЧто команда делает самостоятельно.\n\nЧто до сих пор завязано на собственнике.\n\nЧто лично делает собственник каждый день.\n\nКакие решения пока может принимать только он.\n\nЧем ему нравится заниматься, а что он делает только потому, что «некому больше».\n\nОт какой операционки хотелось бы освободиться.\n\n## 7. Понять продажи\n\nОткуда приходят клиенты.\n\nКакие каналы работают лучше всего.\n\nКто занимается продажами.\n\nКак выглядит путь от заявки до сделки.\n\nПочему клиенты покупают и почему иногда не покупают.\n\nЕсть ли повторные продажи и рекомендации.\n\nКакая часть продаж держится лично на владельце.\n\nФинансовые цифры на бадди-встрече раскрываются только по желанию участника. Оборот, прибыль, средний чек и личный доход не являются обязательной частью знакомства.\n\n## 8. Понять, куда сейчас движется бизнес\nКаждый отвечает своему бадди:\nКакая сейчас главная задача в бизнесе?\n\nЧто хочется изменить в ближайшие 3–6 месяцев?\n\nГде сейчас чувствуется основное ограничение?\n\nКакой результат будет означать, что год прошёл не зря?\n\nНа этом этапе не нужно сразу давать советы. Сначала важно понять человека и его контекст.\n\n## 9. Чем можем быть полезны друг другу\n\nВ чём моя сильная экспертиза, которой я могу поделиться с бадди.\n\nВ каких вопросах ко мне можно обращаться.\n\nКакие контакты или ресурсы могут быть полезны.\n\nВ какой области мне самому нужна помощь или взгляд со стороны.\n\nЕсть ли что-то, что мы можем сделать вместе уже сейчас.\n\nПродажи внутри бадди-пары — только по прямому запросу. Встреча не превращается в презентацию своих услуг.\n\n## 10. Обратная связь после бизнес-экскурсии\nКаждый отвечает своему бадди на четыре вопроса:\n1. Что в твоём бизнесе я увидел(а) сильного?\n\n2. Что меня удивило или оказалось не таким, как я представлял(а) по видеовизитке?\n3. Где я увидел(а) потенциальную точку роста или вопрос, который стоит исследовать?\n4. Какую идею из твоего бизнеса я забираю себе?\n\nВажно: наблюдение ≠ диагноз. Лучше сказать «я увидел, что все продажи проходят через тебя — считаешь ли ты это ограничением?», чем «у тебя проблема с продажами».\n\n## 11. Что НЕ делаем на встрече\n\nНе устраиваем полноценный разбор вместо десятки.\n\nНе коучим без запроса.\n\nНе оцениваем личность и не навязываем своё представление о «правильном» бизнесе.\n\nНе продаём свои услуги без запроса.\n\nНе выносим личную и конфиденциальную информацию за пределы десятки.\n\nНе превращаем встречу в монолог одного человека.\n\n## 12. Итог встречи\nПосле встречи каждый должен уметь коротко ответить про своего бадди:\nКто этот человек.\n\nЧем занимается его бизнес.\n\nКакой продукт он продаёт и кому.\n\nКак этот продукт создаётся и продаётся.\n\nКак устроена команда и какую роль занимает собственник.\n\nНа каком этапе находится бизнес и куда он сейчас движется.\n\nЧто в бизнесе бадди я увидел(а) сильного.\n\nЧем я потенциально могу быть ему полезен(на).\n\n## Короткий итог для чата\n\nБадди-встреча состоялась\n\nБадди:\n\nФормат: лично / онлайн\n\nЧто нового узнал(а) о человеке и бизнесе:\n\nЧто увидел(а) сильного:\n\nКакая мысль или идея зацепила:\n\nЧто забираю себе:\n\nЧем могу быть полезен(на) бадди:\n\nВ общий чат выносим только ту информацию, которую оба участника считают допустимой для публикации."
+ }
+];
+
+/* ===== ЭТАПЫ РАЗБОРА (55 минут на участника, по «Памятке капитана») ===== */
+const STAGES=[
+{n:'Видео-отчёт',s:'Видео',m:6,h:'Смотрим видео вместе',t:'Как прошёл месяц и что с прошлой декларацией. Только главное.'},
+{n:'Запрос десятке',s:'Запрос',m:1,h:'Участник формулирует запрос вслух',t:'Без видео и без запроса разбор не начинается.'},
+{n:'Готовые ветки',s:'Ветки ИИ',m:5,h:'Показываем переписку с нейросетью',t:'Готовые ветки решений с экрана. Так снимаем очевидные идеи.'},
+{n:'Задаём вопросы',s:'Вопросы',m:10,h:'Уточняем фактуру',t:'Только уточняющие вопросы — без идей и оценок. Не «делай так». «А сам-то что думаешь?» — это уже разбор.'},
+{n:'Накидываем ветки',s:'Ветки',m:7,h:'Все идеи — тезисно',t:'Облако вариантов, без деталей. Мягко: «Можно поделюсь, что бы я делал на твоём месте?»'},
+{n:'Выбор ветки',s:'Выбор',m:12,h:'Участник сам выбирает, что откликается',t:'Что понял, какая суть, что забирает. Не давим. Оценок нет.'},
+{n:'Декларация',s:'Декл.',m:5,h:'Один сильный пункт',t:'Ровно один измеримый пункт — то, что человек избегает. Цена слова — в деньгах, в фонд кутежа.'},
+{n:'Мини-свечка',s:'Свечка',m:9,min:1,h:'Каждый по кругу — одна минута',t:'Чем этот разбор был лично для меня. Или просто «спасибо». Сигнал — говорит следующий.'}
+];
+const PRESETS=[1,3,5,10,15,20,30,45,60];
+const KEY='d939-timer-v1';
+const $=id=>document.getElementById(id);
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== ВКЛАДКИ ===== */
+const tabsEl=$('tabs'),panels=[...document.querySelectorAll('section.tab')];
+panels.forEach(p=>{const b=document.createElement('button');b.textContent=p.dataset.title;b.setAttribute('role','tab');b.dataset.t=p.dataset.tab;b.onclick=()=>showTab(p.dataset.tab,true);tabsEl.appendChild(b)});
+function showTab(id,push){
+  if(!panels.some(p=>p.dataset.tab===id))id=panels[0].dataset.tab;
+  panels.forEach(p=>p.classList.toggle('on',p.dataset.tab===id));
+  [...tabsEl.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
+  if(push){try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0)}
+}
+
+/* ===== НАСТРОЙКИ ===== */
+const DEF=()=>({sub:'razbor',m:STAGES.map(x=>x.m),delay:10,brk:5,big:30,free:5,snd:true,vib:true,wake:true,minBeep:false});
+let cfg=DEF();
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object'){
+  const d=DEF();
+  for(const k in d){if(j[k]!==undefined&&typeof j[k]===typeof d[k])d[k]=j[k]}
+  if(Array.isArray(j.m)&&j.m.length===STAGES.length&&j.m.every(v=>Number.isInteger(v)&&v>=0&&v<=60))d.m=j.m;
+  cfg=d}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
+
+/* ===== СИГНАЛЫ ===== */
+let ac=null;
+function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+function tone(f,t0,d,v){if(!ac||!cfg.snd)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.3,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const vib=p=>{if(cfg.vib&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}};
+const snd={
+  minute:()=>{tone(1047,0,.14,.3);tone(1568,.15,.35,.3);vib(60)},
+  stage:()=>{tone(880,0,.5);tone(1318,.2,.8);vib([200,100,200])},
+  end:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,i*.22,.9));vib([400,150,400,150,400])},
+  brk:()=>{[1175,988,784,988,1175].forEach((f,i)=>tone(f,i*.25,.7));vib([300,120,300])},
+  tick:()=>{tone(660,0,.12,.14);vib(25)}
+};
+
+/* ===== Wake Lock ===== */
+let wl=null;
+async function wakeSync(){
+  const need=cfg.wake&&T.run&&T.mode!=='idle';
+  try{
+    if(need&&!wl&&'wakeLock' in navigator&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}
+    else if(!need&&wl){await wl.release();wl=null}
+  }catch(e){wl=null}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();wakeSync()}});
+
+/* ===== ДВИЖОК ===== */
+// T.mode: idle | delay | stage | break | free | done ; время считаем по метке endAt, поэтому оно не «уплывает» при фоне
+let T={mode:'idle',i:0,dur:0,rem:0,endAt:0,run:false,big:false};
+let lastSec=-1,tkN=0,segs=[];
+const now=()=>Date.now();
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const totalSec=()=>sum(cfg.m)*60;
+const nxt=i=>{for(let j=i+1;j<STAGES.length;j++)if(cfg.m[j]>0)return j;return -1};
+const getRem=()=>T.run?(T.endAt-now())/1000:T.rem;
+const fmt=s=>{s=Math.max(0,Math.ceil(s-1e-6));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s%60).padStart(2,'0')};
+const isFree=()=>cfg.sub==='free';
+
+function begin(mode,i,durSec,fromEnd){T.mode=mode;T.i=i;T.dur=durSec;T.rem=durSec;T.big=false;T.endAt=(fromEnd||now())+durSec*1000;T.run=true;lastSec=-1}
+function totRem(){
+  if(T.mode==='stage'){let a=getRem();for(let j=T.i+1;j<STAGES.length;j++)a+=cfg.m[j]*60;return a}
+  if(T.mode==='break')return 0;
+  return totalSec();
+}
+function advance(loud){
+  const e=T.endAt;
+  if(T.mode==='free'){T.mode='done';T.run=false;T.rem=0;loud&&snd.end();return}
+  if(T.mode==='delay'){const f=nxt(-1);if(f<0){goIdle();return}begin('stage',f,cfg.m[f]*60,e);loud&&snd.stage();return}
+  if(T.mode==='stage'){const n=nxt(T.i);if(n<0){begin('break',-1,cfg.brk*60,e);loud&&snd.end()}else{begin('stage',n,cfg.m[n]*60,e);loud&&snd.stage()}return}
+  if(T.mode==='break'){loud&&snd.brk();goIdle()}
+}
+function goIdle(){T={mode:'idle',i:0,dur:0,rem:0,endAt:0,run:false,big:false};lastSec=-1;wakeSync()}
+function toggle(){
+  unlock();
+  if(T.mode==='done'){goIdle()}
+  if(T.mode==='idle'){
+    if(isFree()){begin('free',-1,cfg.free*60)}
+    else{const f=nxt(-1);if(f<0)return;if(cfg.delay>0)begin('delay',-1,cfg.delay);else begin('stage',f,cfg.m[f]*60)}
+  }else if(T.run){T.rem=Math.max(0,getRem());T.run=false}
+  else{T.endAt=now()+T.rem*1000;T.run=true;lastSec=-1}
+  wakeSync();render()
+}
+function adjust(sec){ // изменить текущий отрезок на sec секунд
+  if(T.mode==='idle'||T.mode==='done')return;
+  T.dur=Math.max(1,T.dur+sec);
+  if(T.run)T.endAt+=sec*1000;else T.rem=Math.max(0,T.rem+sec);
+}
+function reset(){goIdle();$('name').value='';render()}
+function skip(){if(isFree()||T.mode==='idle'||T.mode==='done')return;unlock();T.run=true;T.endAt=now();advance(false);if(T.mode!=='idle'){T.run=true}wakeSync();render()}
+function startBreak(big){unlock();begin('break',-1,(big?cfg.big:cfg.brk)*60);T.big=!!big;snd.stage();wakeSync();render()}
+
+function tick(){
+  if(T.run){
+    let g=0;
+    while(T.run&&T.endAt-now()<=0&&g++<30){advance(g===1);if(T.mode==='idle'||T.mode==='done')break}
+    if(T.run){
+      const r=getRem(),s=Math.ceil(r);
+      if(s!==lastSec){
+        lastSec=s;
+        if(s>=1&&s<=3&&T.dur>=10)snd.tick();
+        else if(s>0&&s%60===0&&s<T.dur){
+          if(T.mode==='stage'&&STAGES[T.i].min)snd.minute();
+          else if(T.mode==='free'&&cfg.minBeep)snd.minute();
+        }
+      }
+    }
+    if(T.mode==='done'||T.mode==='idle')wakeSync();
+  }
+  render()
+}
+setInterval(tick,200);
+
+/* ===== ОТРИСОВКА ТАЙМЕРА ===== */
+function render(){
+  const m=T.mode,F=isFree();
+  document.body.classList.toggle('free-mode',F);
+  $('mRaz').setAttribute('aria-pressed',!F);$('mFree').setAttribute('aria-pressed',F);
+  let eb='',ttl='',hint='',tips='',time='',sub='',frac=0,col='var(--acc)',tc='var(--fg)',mk=null;
+  const r=getRem();
+  if(m==='done'){eb='Время вышло';ttl='Готово';hint='Время закончилось';tips='Нажмите «Старт», чтобы запустить заново.';time='00:00';sub='';frac=1;col=tc='var(--crit)'}
+  else if(F){
+    ttl='Свободный таймер';
+    if(m==='free'){eb=T.run?'Идёт отсчёт':'Пауза';time=fmt(r);sub='из '+fmt(T.dur);frac=1-r/T.dur;hint=T.run?'':'На паузе';tips='';if(r<=10){col=tc='var(--crit)'}else if(r<=30&&T.dur>=180)col='var(--warn)'}
+    else{eb='Готов';time=fmt(cfg.free*60);sub='установлено';hint='Выберите время и нажмите «Старт»';tips=cfg.minBeep?'Сигнал каждую минуту включён.':''}
+  }else if(m==='idle'){eb='Готовы к разбору';ttl='Разбор десятки';hint='Нажмите «Старт»';tips='Видео, вопросы, ветки, выбор, декларация и свечка — всё по таймеру.';time=fmt(totalSec());sub='общее время разбора'}
+  else if(m==='delay'){eb='Старт через';ttl='Приготовились';hint='Сейчас начнётся видео-отчёт';tips='Видео включено, участник на связи.';time=fmt(r);sub='до старта';frac=1-r/T.dur}
+  else if(m==='break'){const B=T.big;eb=B?'Большой перерыв':'Между участниками';ttl=B?'Перерыв':'Пауза';hint=B?'Отдыхаем и возвращаемся по сигналу':'Вода, кофе, выдох';tips=B?'Разбор продолжится после сигнала.':'Следующий участник готовит имя, видео и запрос.';time=fmt(r);sub=B?'до возвращения':'до следующего разбора';frac=1-r/T.dur;col='var(--ok)'}
+  else{
+    const x=STAGES[T.i],act=STAGES.map((_,j)=>j).filter(j=>cfg.m[j]>0);
+    eb='Этап '+(act.indexOf(T.i)+1)+' из '+act.length+(T.run?'':' · пауза');ttl=x.n;hint=x.h;tips=x.t;time=fmt(r);sub='Всего осталось '+fmt(totRem());frac=1-r/T.dur;
+    if(x.min){mk={n:cfg.m[T.i],k:Math.min(cfg.m[T.i],Math.floor((T.dur-r)/60)+1)};eb+=' · говорит '+mk.k+' из '+mk.n}
+    if(r<=10){col=tc='var(--crit)'}else if(r<=30&&T.dur>=180)col='var(--warn)'
+  }
+  frac=Math.min(1,Math.max(0,frac||0));
+  $('eyebrow').textContent=eb;$('ttl').textContent=ttl;$('hint').textContent=hint;$('tips').textContent=tips;
+  $('time').textContent=time;$('sub').textContent=sub;$('arc').style.strokeDashoffset=(289.03*frac).toFixed(2);
+  document.body.style.setProperty('--c',col);document.body.style.setProperty('--tc',tc);
+  const tk=mk?mk.n:0;
+  if(tk!==tkN){tkN=tk;$('ticks').innerHTML=Array.from({length:tk},(_,q)=>{const a=q*2*Math.PI/tk,x=Math.cos(a),y=Math.sin(a);return '<line x1="'+(50+47.4*x).toFixed(2)+'" y1="'+(50+47.4*y).toFixed(2)+'" x2="'+(50+49.8*x).toFixed(2)+'" y2="'+(50+49.8*y).toFixed(2)+'"/>'}).join('')}
+  const D=$('dots');
+  if(mk&&mk.n<=12){if(D.children.length!==mk.n)D.innerHTML='<i></i>'.repeat(mk.n);[...D.children].forEach((e,q)=>{e.className=q<mk.k-1?'d':q===mk.k-1?'c':''})}else if(D.firstChild)D.innerHTML='';
+  // полоса этапов
+  const TT=totalSec(),el=Math.min(TT,Math.max(0,TT-totRem()));
+  $('tt').textContent=fmt(m==='break'?TT:el)+' / '+fmt(TT);
+  segs.forEach(g=>{let w=0;if(m==='break')w=100;else if(m==='stage')w=g.j<T.i?100:g.j===T.i?Math.min(100,Math.max(0,(1-r/T.dur)*100)):0;
+    g.i.style.width=w+'%';const cur=m==='stage'&&g.j===T.i;g.s.classList.toggle('cur',cur);g.l.classList.toggle('cur',cur)});
+  $('go').textContent=T.run?'Пауза':(m==='idle'||m==='done'?'Старт':'Продолжить');
+  $('brk').textContent='Пауза '+cfg.brk+' мин';$('big').textContent='Перерыв '+cfg.big+' мин';
+  $('skip').disabled=(m==='idle'||m==='done'||m==='free');$('skip').style.opacity=$('skip').disabled?.4:1;
+  $('plus').style.display=(m==='idle'||m==='done')?'none':'';
+  $('fmin').value!==String(cfg.free)&&document.activeElement!==$('fmin')&&($('fmin').value=cfg.free);
+  [...$('presets').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===cfg.free));
+  try{document.title=T.run&&m!=='idle'?fmt(r)+' · Десятка 939':'Десятка 939 Прорыв · Аномалия'}catch(e){}
+}
+function buildBar(){
+  const bar=$('bar'),lab=$('labs');bar.innerHTML='';lab.innerHTML='';segs=[];let n=0;
+  STAGES.forEach((x,j)=>{if(!cfg.m[j])return;n++;
+    const s=document.createElement('div');s.className='s';s.style.flexGrow=cfg.m[j];s.innerHTML='<i></i>';bar.appendChild(s);
+    const l=document.createElement('span');l.style.flexGrow=cfg.m[j];l.title=x.n;l.innerHTML='<span class="ln">'+n+'</span><span class="lf">'+esc(x.s)+'</span>';lab.appendChild(l);
+    segs.push({j,s,i:s.firstChild,l})});
+}
+const updSum=()=>{$('sum').textContent='Итого на человека: '+sum(cfg.m)+' мин + пауза '+cfg.brk+' мин'};
+
+/* ===== ПАНЕЛЬ НАСТРОЕК ===== */
+function sel(vals,cur,unit,cb){const s=document.createElement('select');vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v+' '+unit;if(v==cur)o.selected=true;s.appendChild(o)});s.onchange=()=>cb(+s.value);return s}
+function row(label,ctl){const r=document.createElement('div');r.className='row';const l=document.createElement('span');l.className='l';l.textContent=label;r.append(l,ctl);return r}
+function buildSettings(){
+  $('rows').innerHTML='';$('ex').innerHTML='';
+  STAGES.forEach((x,k)=>$('rows').append(row((k+1)+'. '+x.n,sel(R(0,30),cfg.m[k],'мин',v=>{if(T.mode==='stage'&&T.i===k)adjust((v-cfg.m[k])*60);cfg.m[k]=v;save();buildBar();updSum();render()}))));
+  $('ex').append(
+    row('Отсчёт перед стартом',sel([0,5,10,15,30],cfg.delay,'сек',v=>{cfg.delay=v;save()})),
+    row('Пауза между участниками',sel(R(1,20),cfg.brk,'мин',v=>{if(T.mode==='break'&&!T.big)adjust((v-cfg.brk)*60);cfg.brk=v;save();updSum();render()})),
+    row('Большой перерыв',sel(R(1,18).map(q=>q*5),cfg.big,'мин',v=>{if(T.mode==='break'&&T.big)adjust((v-cfg.big)*60);cfg.big=v;save();render()})));
+  updSum()
+}
+function syncToggles(){$('oSnd').checked=cfg.snd;$('oVib').checked=cfg.vib;$('oWake').checked=cfg.wake;$('oMin').checked=cfg.minBeep}
+[['oSnd','snd'],['oVib','vib'],['oWake','wake'],['oMin','minBeep']].forEach(([id,k])=>$(id).onchange=e=>{cfg[k]=e.target.checked;save();if(k==='wake')wakeSync();if(k==='snd'&&cfg.snd){unlock()}render()});
+if(!('vibrate' in navigator)){$('vibNote').textContent='Не поддерживается этим браузером (iPhone)';$('oVib').disabled=true}
+if(!('wakeLock' in navigator)){$('wakeNote').textContent='Не поддерживается этим браузером — выключите автоблокировку экрана вручную';$('oWake').disabled=true}
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('fs').style.display='none';
+
+/* ===== ПРЕСЕТЫ И СВОБОДНЫЙ РЕЖИМ ===== */
+PRESETS.forEach(p=>{const b=document.createElement('button');b.className='chip';b.dataset.m=p;b.textContent=p+' мин';b.onclick=()=>setFree(p);$('presets').appendChild(b)});
+function setFree(v){v=Math.max(1,Math.min(600,Math.round(+v)||1));cfg.free=v;save();if(T.mode==='free'||T.mode==='done')goIdle();render()}
+$('dec').onclick=()=>setFree(cfg.free-1);$('inc').onclick=()=>setFree(cfg.free+1);
+$('fmin').onchange=e=>setFree(e.target.value);
+function setSub(s){if(cfg.sub===s)return;cfg.sub=s;save();goIdle();render()}
+$('mRaz').onclick=()=>setSub('razbor');$('mFree').onclick=()=>setSub('free');
+
+/* ===== УПРАВЛЕНИЕ ===== */
+$('go').onclick=toggle;$('skip').onclick=skip;$('rst').onclick=reset;
+$('plus').onclick=()=>{adjust(60);render()};
+$('brk').onclick=()=>startBreak(false);$('big').onclick=()=>startBreak(true);
+$('test').onclick=()=>{unlock();snd.stage()};
+$('defaults').onclick=()=>{const keep={sub:cfg.sub,snd:cfg.snd,vib:cfg.vib,wake:cfg.wake,free:cfg.free,minBeep:cfg.minBeep};cfg=Object.assign(DEF(),keep);save();goIdle();buildSettings();buildBar();render()};
+$('fs').onclick=()=>{const d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(x){}};
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);$('fs').textContent=document.fullscreenElement?'✕ Выйти из полного экрана':'⛶ Во весь экран'});
+document.addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(!$('tabs').querySelector('[data-t=timer][aria-selected=true]'))return;
+  if(e.code==='Space'){e.preventDefault();toggle()}else if(e.code==='ArrowRight')skip();else if(e.code==='KeyR')reset();else if(e.code==='KeyF')$('fs').click();
+});
+
+/* ===== ДОКУМЕНТЫ ===== */
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+function hl(html,toks){ // подсветка в уже экранированном тексте
+  if(!toks.length)return html;
+  const re=new RegExp('('+toks.join('|')+')','gi');
+  return html.split(/(<[^>]+>)/).map(p=>p[0]==='<'?p:p.replace(re,'<mark>$1</mark>')).join('')
+}
+function ruRe(t){return t.replace(/е/g,'[её]')}
+function renderText(src,toks){
+  const L=src.split('\n');let out='',par=[];
+  const flush=()=>{if(par.length){out+='<p>'+hl(esc(par.join('\n')),toks)+'</p>';par=[]}};
+  for(const l of L){
+    if(l.trim()===''){flush();continue}
+    if(l.startsWith('## ')){flush();out+='<h5>'+hl(esc(l.slice(3)),toks)+'</h5>'}
+    else if(/^(■|—|•) /.test(l)){flush();out+='<div class="li">'+hl(esc(l.slice(2)),toks)+'</div>'}
+    else if(l.startsWith('↳ ')){flush();out+='<div class="sub">'+hl(esc(l),toks)+'</div>'}
+    else par.push(l)
+  }
+  flush();return out
+}
+const docsEl=$('docs');
+let openState={};
+function renderDocs(q){
+  const toks=norm(q).split(/\s+/).filter(Boolean).map(s=>ruRe(s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  const tk=toks.map(t=>new RegExp(t,'i'));
+  const match=(txt)=>tk.every(r=>r.test(norm(txt)));
+  let html='',found=0,lastG='';
+  DOCS.forEach(d=>{
+    const head=d.title+' '+d.summary+' '+d.points.join(' ');
+    const all=head+' '+d.full;
+    if(toks.length&&!match(all))return;
+    found++;
+    if(d.group!==lastG){html+='<div class="grp">'+esc(d.group)+'</div>';lastG=d.group}
+    const inFull=toks.length&&!match(head);
+    const open=toks.length?true:!!openState[d.id];
+    const fullOpen=toks.length?inFull:!!openState[d.id+'f'];
+    html+='<details class="doc" id="doc-'+d.id+'" data-id="'+d.id+'"'+(open?' open':'')+'><summary><span class="num">'+d.n+'</span><span class="dt"><b>'+hl(esc(d.title),toks.map(t=>t))+'</b><small>'+d.pages+' стр.</small></span></summary>'
+     +'<div class="dbody"><h4>Что это</h4><p>'+hl(esc(d.summary),toks)+'</p>'
+     +(d.points.length?'<h4>Ключевые пункты</h4><ul>'+d.points.map(p=>'<li>'+hl(esc(p),toks)+'</li>').join('')+'</ul>':'')
+     +'<details class="full" data-f="'+d.id+'"'+(fullOpen?' open':'')+'><summary>Полный текст документа</summary><div class="text">'+renderText(d.full,toks)+'<button class="btn sm copy" data-copy="'+d.id+'">Скопировать текст</button></div></details>'
+     +'</div></details>';
+  });
+  docsEl.innerHTML=html||'<div class="empty">Ничего не найдено по запросу «'+esc(q)+'»</div>';
+  $('cnt').textContent=toks.length?'Найдено: '+found+' из '+DOCS.length:DOCS.length+' документов';
+}
+docsEl.addEventListener('toggle',e=>{
+  const t=e.target;if(!($('q').value.trim()===''))return;
+  if(t.matches('details.doc'))openState[t.dataset.id]=t.open;
+  else if(t.matches('details.full'))openState[t.dataset.f+'f']=t.open;
+},true);
+docsEl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const d=DOCS.find(x=>x.id===b.dataset.copy);
+  const txt=d.title+'\n\n'+d.full.replace(/^## /gm,'');
+  const done=()=>{b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Скопировать текст',1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>fallback());
+  else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(x){}ta.remove()}
+});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>renderDocs(e.target.value),120)});
+$('openAll').onclick=()=>{DOCS.forEach(d=>openState[d.id]=true);if($('q').value.trim())return;docsEl.querySelectorAll('details.doc').forEach(x=>x.open=true)};
+$('closeAll').onclick=()=>{openState={};docsEl.querySelectorAll('details.doc,details.full').forEach(x=>x.open=false)};
+
+/* ===== СТАРТ ===== */
+syncToggles();buildSettings();buildBar();renderDocs('');render();
+(function route(){
+  const h=location.hash.replace('#','').split('/');
+  showTab(h[0]||'timer',false);
+  if(h[0]==='docs'&&h[1]){const d=DOCS.find(x=>x.id===h[1].padStart(2,'0'));if(d){openState[d.id]=true;renderDocs('');setTimeout(()=>{const el=$('doc-'+d.id);el&&el.scrollIntoView()},50)}}
+})();
+addEventListener('hashchange',()=>{const h=location.hash.replace('#','').split('/')[0];if(h)showTab(h,false)});
+</script>
+</body>
+</html>
