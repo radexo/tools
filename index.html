@@ -37,6 +37,9 @@ footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center}
 // Каталог: чтобы добавить инструмент, допишите одну строку.
 // { slug: "папка", name: "Название", desc: "Коротко", icon: "🧮", tag: "Категория" }
 const TOOLS = [
+  { slug: "river", name: "Река денег", desc: "Юнит-экономика: клиенты, направления, маржа и куда утекают деньги.", icon: "🌊", tag: "Финансы" },
+  { slug: "razbor-timer", name: "Таймер разбора", desc: "Таймер этапов разбора для Десятки 939. Работает на проекторе и с телефона.", icon: "⏱️", tag: "Десятка 939" },
+  { slug: "desyatka-939", name: "Десятка 939", desc: "Регламенты, документы и таймер встреч", icon: "🔟", tag: "Мастермайнд" },
 ];
 const list = document.getElementById('list'), q = document.getElementById('q');
 function render(f=''){
