@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RADEXO Tools</title>
+<meta name="description" content="HTML-инструменты и мини-приложения RADEXO">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#111827;--muted:#6b7280;--accent:#4f46e5;--border:#e5e7eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d12;--card:#151821;--text:#f3f4f6;--muted:#9ca3af;--accent:#818cf8;--border:#262a36}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.icon{font-size:28px}
+.name{font-weight:600;margin:6px 0 2px}
+.desc{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;color:var(--accent);margin-top:8px}
+.empty{background:var(--card);border:1px dashed var(--border);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+footer{margin-top:32px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>RADEXO Tools</h1>
+<p class="sub">HTML-инструменты и мини-приложения. Работают с телефона, данные хранятся у вас в браузере.</p>
+<input id="q" type="search" placeholder="Поиск инструмента…" aria-label="Поиск">
+<div id="list" class="grid"></div>
+<footer>© RADEXO · <a href="https://radexo.ru" style="color:inherit">radexo.ru</a></footer>
+</main>
+<script>
+// Каталог: чтобы добавить инструмент, допишите одну строку.
+// { slug: "папка", name: "Название", desc: "Коротко", icon: "🧮", tag: "Категория" }
+const TOOLS = [
+];
+const list = document.getElementById('list'), q = document.getElementById('q');
+function render(f=''){
+  const s=f.trim().toLowerCase();
+  const items=TOOLS.filter(t=>!s||(t.name+' '+t.desc+' '+(t.tag||'')).toLowerCase().includes(s));
+  if(!items.length){list.innerHTML='<div class="empty">'+(TOOLS.length?'Ничего не найдено':'Инструменты появятся здесь')+'</div>';return}
+  list.innerHTML=items.map(t=>`<a class="card" href="./${t.slug}/"><div class="icon">${t.icon||'🛠️'}</div><div class="name">${t.name}</div><div class="desc">${t.desc||''}</div>${t.tag?`<span class="tag">${t.tag}</span>`:''}</a>`).join('');
+}
+q.addEventListener('input',e=>render(e.target.value));render();
+</script>
+</body>
+</html>
